@@ -31,8 +31,6 @@
     <br />
     <AssessmentTool :survey="Survey" />
     <Score />
-
-    
     <HelpModal />
   </div>
 </template>
@@ -59,8 +57,8 @@ Survey.Serializer.addProperty("question", "help:text");
     ActionButtonBar,
     DropDown,
     Score,
-    HelpModal,
-  },
+    HelpModal
+  }
 })
 export default class Home extends Vue {
   Survey: Survey.Model = new Survey.Model(surveyJSON);
@@ -81,23 +79,23 @@ export default class Home extends Vue {
     this.Survey.translationsOnResult = $event.translationsOnResult;
     this.Survey.start();
     this.$store.commit("updateResult", this.Survey);
-  }  
+  }
 
   created() {
     //Accounts for user's pressing the back button after completing survey (otherwise next button would appear on the last page)
-    this.Survey.onAfterRenderQuestion.add((result) => {
+    this.Survey.onAfterRenderQuestion.add(result => {
       this.$store.commit("updateResult", result);
     });
 
-    this.Survey.onComplete.add((result) => {
+    this.Survey.onComplete.add(result => {
       this.$store.commit("updateResult", result);
     });
 
-    this.Survey.onComplete.add((result) => {
+    this.Survey.onComplete.add(result => {
       this.$router.push("Results");
     });
 
-    this.Survey.onAfterRenderPage.add((result) => {
+    this.Survey.onAfterRenderPage.add(result => {
       var progressBar = document.getElementsByClassName("progress-bar")[0];
       //Make sure that the current page is 0 and the progress bar is defined and displayed on the screen
       if (result.currentPageNo == 0 && progressBar != undefined) {
@@ -117,7 +115,7 @@ export default class Home extends Vue {
       }
     });
 
-    this.Survey.onValueChanged.add((result) => {
+    this.Survey.onValueChanged.add(result => {
       this.$store.commit("updateResult", result);
       if (this.Survey.getValue("projectDetailsPhase") != undefined) {
         this.allowDropdown = true;
@@ -126,7 +124,7 @@ export default class Home extends Vue {
 
     const converter = new showdown.Converter();
 
-    this.Survey.onTextMarkdown.add(function (survey, options) {
+    this.Survey.onTextMarkdown.add(function(survey, options) {
       //convert the markdown text to html
       var str = converter.makeHtml(options.text);
       //remove root paragraphs <p></p>
@@ -159,15 +157,19 @@ export default class Home extends Vue {
         }
 
         if (options.question.help) {
-          let helpTxt = sender.locale == "fr" ? String(options.question.help.fr) : String(options.question.help.default);
+          let helpTxt =
+            sender.locale == "fr"
+              ? String(options.question.help.fr)
+              : String(options.question.help.default);
+
           helpTxt = helpTxt
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, 'ooooo')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/\(/g, '&#40;')
-            .replace(/\)/g, '&#41;');
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "ooooo")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\(/g, "&#40;")
+            .replace(/\)/g, "&#41;");
           let showHelpTxt = this.$t("showHelp").toString();
           helpButton = ` <a role="button" onclick="showHelp('${helpTxt}')"><img src="img/icons/show-help.png" alt="${showHelpTxt}"></a>`;
         }
@@ -191,7 +193,7 @@ export default class Home extends Vue {
         version: this.$store.state.version,
         currentPage: this.$store.state.currentPageNo,
         data: this.$store.state.toolData,
-        translationsOnResult: this.$store.state.translationsOnResult,
+        translationsOnResult: this.$store.state.translationsOnResult
       } as SurveyFile);
     }
   }
