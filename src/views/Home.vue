@@ -15,7 +15,7 @@
       <p class="small">{{ $t("localSaveWarning") }}</p>
     </div>
 
-    <div class="alert alert-warning">
+    <div v-if="isEdge" class="alert alert-warning">
       <p class="small">{{ $t("browserChangeWarning") }}</p>
     </div>
 
@@ -48,6 +48,7 @@ import SurveyFile from "@/interfaces/SurveyFile";
 import i18n from "@/plugins/i18n";
 import { RootState } from "@/types";
 import surveyJSON from "@/survey-enfr.json";
+import { isEdgeBrowser } from "@/detectBrowser";
 
 Survey.Serializer.addProperty("question", "help:text");
 
@@ -64,6 +65,7 @@ export default class Home extends Vue {
   Survey: Survey.Model = new Survey.Model(surveyJSON);
   //Default always set to false
   allowDropdown: boolean = false;
+  isEdge: boolean = false;
 
   startAgain() {
     this.Survey.clear(true, true);
@@ -196,6 +198,11 @@ export default class Home extends Vue {
         translationsOnResult: this.$store.state.translationsOnResult
       } as SurveyFile);
     }
+  }
+
+  mounted() {
+    // detect browser
+    this.isEdge = isEdgeBrowser();
   }
 }
 </script>
