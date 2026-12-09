@@ -26,6 +26,10 @@
       <p class="small">{{ $t("localSaveWarning") }}</p>
     </div>
 
+    <div class="alert alert-warning">
+      <p class="small">{{ $t("browserChangeWarning") }}</p>
+    </div>
+
     <p>{{ $t("onThisPage") }}</p>
     <ul>
       <li>

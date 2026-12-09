@@ -15,6 +15,7 @@
     "loadJSONFile": "Upload JSON File",
     "loadFile": "Click to load a previously saved JSON file",
     "localSaveWarning": "Information in the AIA is only stored locally on your computer, and the Government of Canada does not have access to the information you place into the tool. If you wish to keep your work, please save the data locally for future use by using the 'Save' button. You can reload a previously saved AIA form using the 'Upload JSON File' button.",
+    "browserChangeWarning": "If you are having trouble saving the AIA using the “Save” button or the “Export English Document” button, please try using a different browser.",
     "swtchLang": "Français",
     "onThisPage": "On this page",
     "jsonFileUpload":"Upload JSON File",

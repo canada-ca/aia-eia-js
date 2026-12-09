@@ -15,6 +15,10 @@
       <p class="small">{{ $t("localSaveWarning") }}</p>
     </div>
 
+    <div class="alert alert-warning">
+      <p class="small">{{ $t("browserChangeWarning") }}</p>
+    </div>
+
     <form>
       <ActionButtonBar
         v-on:fileLoaded="fileLoaded($event)"
