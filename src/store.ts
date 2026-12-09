@@ -159,22 +159,25 @@ function calculateFinalScore(
   let threshold1 = 0.25;
   let threshold2 = 0.5;
   let threshold3 = 0.75;
+  // SurveyJS keeps hidden answers until completion so they can be restored.
+  const visibleQuestions = new Set(survey.getAllQuestions(true));
+  const answers = survey.data;
 
   questionNames.forEach(name => {
     var currentQuestion = survey.getQuestionByName(name);
     var currentQuestionType = getScoreType(currentQuestion);
+    // eslint-disable-next-line security/detect-object-injection
+    const answer = visibleQuestions.has(currentQuestion) ? answers[name] : null;
+    const score = getValue(answer);
 
     if (currentQuestionType === 2) {
-      // no real risk of injection since we are just getting a value, worst case it breaks our score
-      // eslint-disable-next-line security/detect-object-injection
-      rawRiskScore += getValue(survey.data[name]);
+      rawRiskScore += score;
       maxRawRiskScore += getMaxScoreForQuestion(
         <QuestionSelectBase>currentQuestion
       );
     } else if (currentQuestionType === 3) {
       // no real risk of injection since we are just getting a value, worst case it breaks our score
-      // eslint-disable-next-line security/detect-object-injection
-      mitigationScore += getValue(survey.data[name]);
+      mitigationScore += score;
       maxMitigationScore += getMaxScoreForQuestion(
         <QuestionSelectBase>currentQuestion
       );
@@ -215,6 +218,8 @@ function calculateSectionScore(
   let projectScore = 0;
   let maximumScore = 0;
   let noOfQuesions = 0;
+  const visibleQuestions = new Set(survey.getAllQuestions(true));
+  const answers = survey.data;
 
   let questionNamesBySection = questionNames.filter(name =>
     name.includes(section)
@@ -222,8 +227,10 @@ function calculateSectionScore(
   noOfQuesions = questionNamesBySection.length;
   questionNamesBySection.forEach(name => {
     var currentQuestion = survey.getQuestionByName(name);
-    // eslint-disable-next-line security/detect-object-injection
-    projectScore += getValue(survey.data[name]);
+    if (visibleQuestions.has(currentQuestion)) {
+      // eslint-disable-next-line security/detect-object-injection
+      projectScore += getValue(answers[name]);
+    }
     maximumScore += getMaxScoreForQuestion(<QuestionSelectBase>currentQuestion);
   });
 
