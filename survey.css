@@ -201,3 +201,7 @@ a:active, a:hover {
   -ms-user-select: none !important;
   user-select: none !important;
 }
+
+.alert-info, .alert-warning {
+  padding-left: 30px !important;
+}
