@@ -26,6 +26,10 @@
       <p class="small">{{ $t("localSaveWarning") }}</p>
     </div>
 
+    <div v-if="isEdge" class="alert alert-warning">
+      <p class="small">{{ $t("browserChangeWarning") }}</p>
+    </div>
+
     <p>{{ $t("onThisPage") }}</p>
     <ul>
       <li>
@@ -177,7 +181,7 @@
             v-for="(result, index) in myResults[0]"
             :key="result.name"
           >
-          <Result :data="result" locale="en" :num="index + 1"></Result>
+            <Result :data="result" locale="en" :num="index + 1"></Result>
           </div>
           <div class="row">
             <h3 id="riskQA">
@@ -292,6 +296,7 @@ import SurveyFile from "@/interfaces/SurveyFile";
 import i18n from "@/plugins/i18n";
 import surveyJSON from "@/survey-enfr.json";
 import RiskArea from "@/interfaces/RiskArea";
+import { isEdgeBrowser } from "@/detectBrowser";
 
 @Component({
   components: {
@@ -307,6 +312,7 @@ import RiskArea from "@/interfaces/RiskArea";
   }
 })
 export default class Results extends Vue {
+  isEdge: boolean = false;
   myResults = this.$store.getters.resultDataSections;
 
   riskAreaFields = [
@@ -483,6 +489,11 @@ export default class Results extends Vue {
         translationsOnResult: this.$store.state.translationsOnResult
       } as SurveyFile);
     }
+  }
+
+  mounted() {
+    // detect browser
+    this.isEdge = isEdgeBrowser();
   }
 }
 </script>
